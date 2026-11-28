@@ -234,6 +234,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('url', help='HTTPS origin of the hub')
     parser.add_argument('--migrate-t3-favorites', action='store_true')
+    parser.add_argument('--prune', action='store_true',
+                        help='drop configured proxy models the hub does not list right now')
     args = parser.parse_args()
     url = urlsplit(args.url)
     if (url.scheme != 'https' or not url.hostname or url.username or url.password
@@ -259,6 +261,15 @@ def main():
         models = proxy_models(base, advertised_models(base, key), pi_catalog(), providers)
         if not models:
             sys.exit('No supported hub models found; config unchanged.')
+        # The hub hides a model while its accounts cool down after upstream errors,
+        # so a missing model is not necessarily retired.
+        listed = {model['id'] for model in models}
+        missing = [model for model in providers.get('proxy', {}).get('models', [])
+                   if isinstance(model, dict) and model.get('id') not in listed]
+        if missing and not args.prune:
+            models = sorted(models + missing, key=lambda model: model['id'])
+            print('Kept models the hub does not list right now (use --prune to drop): '
+                  + ', '.join(model['id'] for model in missing))
         backup = agent / 'models.json.before-t3-router'
         if any(name in providers for name in LEGACY_PROVIDERS):
             backup = agent / 'models.json.before-unified-proxy'
