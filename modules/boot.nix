@@ -111,6 +111,15 @@ in
         extraInstallCommands = lib.mkIf cfg.grubRegisterFallback ''
           ${lib.getExe registerGrubFallback} ${lib.escapeShellArg config.boot.loader.efi.efiSysMountPoint}
         '';
+        extraEntries = lib.mkAfter ''
+          if [ "$grub_platform" = "efi" ]; then
+            if fwsetup --is-supported; then
+              menuentry "UEFI Firmware Settings" --id "uefi-firmware" {
+                fwsetup
+              }
+            fi
+          fi
+        '';
         device = config.boot.loader.custom.grubDevice;
         useOSProber = config.boot.loader.custom.grubUseOSProber;
         efiSupport = true;
