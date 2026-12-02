@@ -26,13 +26,14 @@ let
           ;
         pnpm = pkgs.pnpm_12;
         fetcherVersion = 5;
-        hash = "sha256-aqJYujlMFpJG3i+kn35Zd3tjymzxZ7Ero9dQQHPXXpE=";
+        hash = "sha256-k2/mj7fwcp3QIdH0VqrI9ubwwGma7+xPjVaTL51aGXo=";
       };
     }
   );
   t3codeResourceMonitor = pkgs.t3code.resourceMonitor.overrideAttrs {
     version = t3codeVersion;
     src = inputs.t3code-src;
+    cargoHash = "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=";
   };
   t3code = pkgs.t3code.override {
     enableJujutsu = true;
