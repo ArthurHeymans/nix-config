@@ -36,6 +36,8 @@
     SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", ATTR{idProduct}=="504a", MODE="0660", GROUP="plugdev", TAG+="uaccess"
     SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", ATTR{idProduct}=="501a", MODE="0660", GROUP="plugdev", TAG+="uaccess"
     # Intel DCI DbC (Direct Connect Interface over USB3)
-    SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0a6[ef]|0a7[0-9]|0ae[6-9a-f]|0b23", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+    SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0a6e", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+    SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0aea", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+    SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0b23", MODE="0660", GROUP="plugdev", TAG+="uaccess"
   '';
 }
