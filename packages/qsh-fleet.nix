@@ -5,7 +5,8 @@
 }:
 let
   qsh = pkgs.callPackage ./qsh.nix { };
-  keys = pkgs.writeText "qsh-fleet-authorized-keys" (pkgs.lib.concatLines authorizedKeys);
+  qshKeys = pkgs.lib.filter (key: !(pkgs.lib.hasPrefix "ssh-mldsa" key)) authorizedKeys;
+  keys = pkgs.writeText "qsh-fleet-authorized-keys" (pkgs.lib.concatLines qshKeys);
   config = pkgs.writeText "qsh-fleet.toml" ''
     tcp = true
     host_key = ".local/state/qsh-fleet/host_ed25519"

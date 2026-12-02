@@ -6,3 +6,4 @@ lib.filter (key: key != null) (lib.mapAttrsToList (_: host: host.sshKey or null)
   "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKm4ucwEs89kKGpYrdhPwfnCYeVVDR3ROxqIwjK/98/7 arthur@t41sarthur"
   "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH2swnPv8HuDLr5Eo0gGeHtckis5yxJYtQEUhw4wyAwr u0_a303@localhost" # Phone
 ]
+++ import ./ssh-pqc-keys.nix
