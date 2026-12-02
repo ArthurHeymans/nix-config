@@ -6,9 +6,11 @@ NVIDIA 610.43.03 is used only to extract firmware, not to replace the installed
 driver. This is a third-party, unsupported GPU modification; upstream reports
 higher tensor throughput, not faster memory-bound token generation or gaming.
 
-The initrd includes `gpu_unlock` and its firmware. `gpu_unlock.targets=all`
-enables it for supported cards. An initrd service runs before module loading
-and PCI coldplug so NVIDIA cannot race the unlock. A reboot is required; do not try to unlock a GPU already in use.
+NVIDIA is compute-only on this host (display runs on the iGPU), so the unlock
+happens in stage 2, not the initrd: udev cannot bind `nvidia` (blacklisted),
+and the `gpu-unlock` service modprobes `gpu_unlock` first, NVIDIA second.
+This keeps the GSP firmware out of the initrd. A reboot is required; do not
+try to unlock a GPU already in use.
 
 From this checkout **on gmktec-k11**:
 
