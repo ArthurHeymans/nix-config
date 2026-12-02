@@ -49,6 +49,15 @@ let
       install -Dm644 -t $out/share/licenses/gpu-unlock-firmware assets/NVIDIA-LICENSE firmware/NOTICE.md
       runHook postInstall
     '';
+
+    postInstall = ''
+      # Only an RTX 3090 (GA102) here. gpu_unlock declares firmware for every
+      # supported family, and the NixOS initrd copies all of it in; the Turing
+      # GSP image alone is 15 MB compressed. Drop it so the initrd does not
+      # carry dead weight (loading on a Turing card would fail, which this
+      # machine never attempts).
+      rm -f $out/lib/firmware/gpu-unlock/${nvVersion}/gsp_tu10x.bin*
+    '';
     meta.license = lib.licenses.unfreeRedistributableFirmware;
   };
 in
