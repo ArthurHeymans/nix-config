@@ -12,10 +12,13 @@
     };
   };
 
-  services.nix-serve = {
+  services.harmonia.cache = {
     enable = true;
-    bindAddress = "0.0.0.0";
-    secretKeyFile = "/run/secrets/nix_serve_private_key";
+    signKeyPaths = [ "/run/secrets/nix_serve_private_key" ];
+    settings = {
+      bind = "0.0.0.0:5000";
+      priority = 30;
+    };
   };
 
   networking.firewall.allowedTCPPorts = [ 5000 ];
