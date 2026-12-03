@@ -86,7 +86,10 @@ in
   systemd.services.gpu-unlock = {
     description = "Unlock GeForce tensor cores before loading NVIDIA";
     wantedBy = [ "multi-user.target" ];
-    before = [ "nvidia-persistenced.service" "openrgb.service" ];
+    before = [
+      "nvidia-persistenced.service"
+      "openrgb.service"
+    ];
     serviceConfig = {
       Type = "oneshot";
       ExecStart = [
