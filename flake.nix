@@ -163,12 +163,26 @@
           sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJPXsw4kRnqff7KPPWqivMu5EJxpJTci/l1PibifLzWb arthur@google-peppy";
         };
       };
-      specialArgs = {
+      baseSpecialArgs = {
         inherit
           username
           inputs
           hosts
           ;
+      };
+
+      netbootSystem = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = baseSpecialArgs // {
+          hostname = "netboot";
+        };
+        modules = [
+          ./hosts/netboot
+        ];
+      };
+
+      specialArgs = baseSpecialArgs // {
+        inherit netbootSystem;
       };
 
       mkNixos =
@@ -257,8 +271,12 @@
         '';
       };
 
-      nixosConfigurations = nixpkgs.lib.mapAttrs (
-        hostname: host: if host.kind == "server" then mkServer hostname else mkSystem hostname
-      ) hosts;
+      nixosConfigurations =
+        nixpkgs.lib.mapAttrs (
+          hostname: host: if host.kind == "server" then mkServer hostname else mkSystem hostname
+        ) hosts
+        // {
+          netboot = netbootSystem;
+        };
     };
 }

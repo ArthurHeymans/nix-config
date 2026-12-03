@@ -46,3 +46,15 @@ Run DDNS unit tests from the checkout:
 ```sh
 python3 -B -m unittest discover -s vms -p 'test_gandi_ddns.py' -v
 ```
+
+## PXE / HTTP Netboot
+
+The guest also runs `dnsmasq` in ProxyDHCP + TFTP mode (UDP `67`, `69`, `4011`)
+alongside Telenet's DHCP server and serves the `netboot` NixOS image over LAN-only
+HTTP at `http://192.168.0.11/netboot/`:
+
+- `u-root` (`pxeboot`) and iPXE clients receive `http://192.168.0.11/netboot/netboot.ipxe`
+  directly and fetch `bzImage` and `initrd` over HTTP.
+- Standard BIOS and UEFI PXE clients chainload `undionly.kpxe` / `ipxe.efi` over
+  TFTP and then boot the same HTTP script.
+- Manual UEFI HTTP Boot can point directly to `http://192.168.0.11/netboot/ipxe.efi`.

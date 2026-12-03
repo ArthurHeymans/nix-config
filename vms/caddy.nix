@@ -1,6 +1,7 @@
 {
   inputs,
   hosts,
+  netbootSystem,
   pkgs,
   ...
 }:
@@ -35,6 +36,33 @@
 
   microvm.vms.caddy.config =
     { lib, pkgs, ... }:
+    let
+      netbootBuild = netbootSystem.config.system.build;
+      netbootIpxe = pkgs.writeText "netboot.ipxe" ''
+        #!ipxe
+        kernel bzImage init=${netbootBuild.toplevel}/init initrd=initrd ${lib.concatStringsSep " " netbootSystem.config.boot.kernelParams}
+        initrd initrd
+        boot
+      '';
+      netbootDir = pkgs.linkFarm "nixos-netboot-http" [
+        {
+          name = "bzImage";
+          path = "${netbootBuild.kernel}/bzImage";
+        }
+        {
+          name = "initrd";
+          path = "${netbootBuild.netbootRamdisk}/initrd";
+        }
+        {
+          name = "netboot.ipxe";
+          path = netbootIpxe;
+        }
+        {
+          name = "ipxe.efi";
+          path = "${pkgs.ipxe}/ipxe.efi";
+        }
+      ];
+    in
     {
       _module.args.hosts = hosts;
       imports = [ ../users/arthur/nixos.nix ];
@@ -82,7 +110,12 @@
         useNetworkd = true;
         firewall = {
           enable = true;
-          interfaces.enp0s5.allowedUDPPorts = [ 5353 ];
+          interfaces.enp0s5.allowedUDPPorts = [
+            67
+            69
+            4011
+            5353
+          ];
         };
       };
       systemd.network = {
@@ -139,10 +172,58 @@
           credentialFiles.GANDIV5_PERSONAL_ACCESS_TOKEN_FILE = "/run/caddy-credentials/gandi-token";
         };
       };
+      services.dnsmasq = {
+        enable = true;
+        resolveLocalQueries = false;
+        settings = {
+          port = 0; # Disable DNS; ProxyDHCP + TFTP only.
+          interface = "enp0s5";
+          bind-interfaces = true;
+          dhcp-range = "192.168.0.0,proxy";
+          enable-tftp = true;
+          tftp-root = "${pkgs.ipxe}";
+
+          dhcp-userclass = [
+            "set:ipxe,iPXE"
+            "set:uroot,u-root"
+          ];
+          dhcp-match = [
+            "set:efi-x86_64,option:client-arch,7"
+            "set:efi-x86_64,option:client-arch,9"
+          ];
+          dhcp-boot = [
+            "tag:uroot,http://192.168.0.11/netboot/netboot.ipxe"
+            "tag:ipxe,http://192.168.0.11/netboot/netboot.ipxe"
+            "tag:!ipxe,tag:!uroot,tag:efi-x86_64,ipxe.efi"
+            "tag:!ipxe,tag:!uroot,tag:!efi-x86_64,undionly.kpxe"
+          ];
+          pxe-service = [
+            "tag:uroot,x86-64_EFI,NixOS Netboot,http://192.168.0.11/netboot/netboot.ipxe"
+            "tag:uroot,x86PC,NixOS Netboot,http://192.168.0.11/netboot/netboot.ipxe"
+            "tag:ipxe,x86-64_EFI,NixOS Netboot,http://192.168.0.11/netboot/netboot.ipxe"
+            "tag:ipxe,x86PC,NixOS Netboot,http://192.168.0.11/netboot/netboot.ipxe"
+            "tag:!ipxe,tag:!uroot,x86-64_EFI,NixOS Netboot (UEFI),ipxe.efi"
+            "tag:!ipxe,tag:!uroot,BC_EFI,NixOS Netboot (UEFI),ipxe.efi"
+            "tag:!ipxe,tag:!uroot,x86PC,NixOS Netboot (BIOS),undionly.kpxe"
+          ];
+        };
+      };
+
       services.caddy = {
         enable = true;
         openFirewall = true;
         virtualHosts = {
+          "http://192.168.0.11" = {
+            extraConfig = ''
+              @external not remote_ip private_ranges 100.64.0.0/10
+              respond @external "Forbidden" 403
+              handle_path /netboot/* {
+                root * ${netbootDir}
+                file_server browse
+              }
+              respond 404
+            '';
+          };
           "home.aheymans.xyz" = {
             useACMEHost = "home.aheymans.xyz";
             extraConfig = ''
