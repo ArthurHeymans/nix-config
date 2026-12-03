@@ -92,6 +92,10 @@ in
     ];
     serviceConfig = {
       Type = "oneshot";
+      # modprobe resolves modules for the running kernel. When a switch
+      # lands on a generation whose kernel (or gpu_unlock build) is not the
+      # booted one, skip until reboot instead of failing the switch.
+      ExecCondition = "${pkgs.kmod}/bin/modprobe --dry-run gpu_unlock";
       ExecStart = [
         "${pkgs.kmod}/bin/modprobe gpu_unlock"
         "${pkgs.kmod}/bin/modprobe nvidia"
