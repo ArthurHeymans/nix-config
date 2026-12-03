@@ -39,5 +39,7 @@
     SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0a6e", MODE="0660", GROUP="plugdev", TAG+="uaccess"
     SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0aea", MODE="0660", GROUP="plugdev", TAG+="uaccess"
     SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0b23", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+    # NORbert 20K (Tang Primer 20K USB 2.0 HS SPI NOR flash emulator)
+    SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="5346", MODE="0660", GROUP="plugdev", TAG+="uaccess"
   '';
 }
