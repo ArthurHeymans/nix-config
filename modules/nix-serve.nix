@@ -5,7 +5,11 @@
   ];
 
   sops = {
-    age.sshKeyPaths = [ "/home/arthur/.ssh/id_ed25519" ];
+    age = {
+      keyFile = "/var/lib/sops-nix/age/keys-pq.txt";
+      sshKeyPaths = [ ];
+    };
+    gnupg.sshKeyPaths = [ ];
     secrets.nix_serve_private_key = {
       sopsFile = ../secrets/nix-serve-key.yaml;
       mode = "0400";

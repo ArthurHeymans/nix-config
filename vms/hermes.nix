@@ -9,7 +9,6 @@
 
   sops = {
     useSystemdActivation = true;
-    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
     secrets.hermes_ssh_private_key = {
       sopsFile = ../secrets/hermes-ssh-key.yaml;
       restartUnits = [ "hermes-credentials.service" ];

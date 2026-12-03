@@ -1,8 +1,9 @@
-{ username, ... }:
+{ config, username, ... }:
 {
   sops = {
     age = {
-      sshKeyPaths = [ "/home/${username}/.ssh/id_ed25519" ];
+      keyFile = "${config.xdg.configHome}/sops/age/keys-pq.txt";
+      sshKeyPaths = [ ];
     };
     defaultSopsFile = ../secrets/secrets.yaml;
     defaultSymlinkPath = "/run/user/1000/secrets";
