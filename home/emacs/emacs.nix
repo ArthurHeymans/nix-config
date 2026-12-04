@@ -132,6 +132,8 @@ in
     taplo # toml lsp
     vscode-langservers-extracted # json lsp
     yaml-language-server # yaml lsp
+    verible # SystemVerilog lsp, lint and format
+    vhdl-ls # VHDL lsp
     guile
     fd
     nodejs
