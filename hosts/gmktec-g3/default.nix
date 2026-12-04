@@ -18,22 +18,22 @@ let
     sourceRoot = "linux-${kernel.version}/drivers/net/wireless/realtek/rtw89";
 
     buildPhase = ''
-      runHook preBuild
-      cat >> Makefile <<'EOF'
-ccflags-y += -DCONFIG_RTW89_DEBUG -DCONFIG_RTW89_DEBUGFS -DCONFIG_RTW89_DEBUGMSG
-EOF
-      make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build \
-        M=$(pwd) \
-        CONFIG_RTW89_CORE=m \
-        CONFIG_RTW89_PCI=m \
-        CONFIG_RTW89_8852B_COMMON=m \
-        CONFIG_RTW89_8852B=m \
-        CONFIG_RTW89_8852BE=m \
-        CONFIG_RTW89_DEBUG=y \
-        CONFIG_RTW89_DEBUGFS=y \
-        CONFIG_RTW89_DEBUGMSG=y \
-        -j$NIX_BUILD_CORES modules
-      runHook postBuild
+            runHook preBuild
+            cat >> Makefile <<'EOF'
+      ccflags-y += -DCONFIG_RTW89_DEBUG -DCONFIG_RTW89_DEBUGFS -DCONFIG_RTW89_DEBUGMSG
+      EOF
+            make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build \
+              M=$(pwd) \
+              CONFIG_RTW89_CORE=m \
+              CONFIG_RTW89_PCI=m \
+              CONFIG_RTW89_8852B_COMMON=m \
+              CONFIG_RTW89_8852B=m \
+              CONFIG_RTW89_8852BE=m \
+              CONFIG_RTW89_DEBUG=y \
+              CONFIG_RTW89_DEBUGFS=y \
+              CONFIG_RTW89_DEBUGMSG=y \
+              -j$NIX_BUILD_CORES modules
+            runHook postBuild
     '';
 
     installPhase = ''
