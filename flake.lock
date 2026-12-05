@@ -67,11 +67,11 @@
     "doom-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1795712510,
-        "narHash": "sha256-t0tyzV57yDMto6Cqo3mEPtHc7Ldu7hFv8xpZujRt658=",
+        "lastModified": 1796394438,
+        "narHash": "sha256-KbWnCvcAi+uMwaX8t2PMz9BT9iotY9kEfTRD6WNONKc=",
         "owner": "ArthurHeymans",
         "repo": ".doom.d",
-        "rev": "26ce9a7c805f3303dc095d28fec1f351de839798",
+        "rev": "8648ed3e74aabe613a88d1d797f7028e3c45359e",
         "type": "github"
       },
       "original": {
@@ -155,11 +155,11 @@
     "emacs-wayland": {
       "flake": false,
       "locked": {
-        "lastModified": 1795988781,
-        "narHash": "sha256-OVjrtoSsbsBsOPw73BxX9KLTNvdXZAVXRyrZkoj1aqk=",
+        "lastModified": 1796326149,
+        "narHash": "sha256-vWiNhzmhsDsrTItbpP1JgenJmXdzYYdXb5RsnKWN0vo=",
         "ref": "wayland-31",
-        "rev": "cd15b4b6101c7bd765f6169dba8ff593208f28f6",
-        "revCount": 182795,
+        "rev": "c8abe057396bc5208fc367d6386e1e7e198ad344",
+        "revCount": 182875,
         "type": "git",
         "url": "https://codeberg.org/ezemtsov/emacs"
       },
@@ -406,11 +406,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796309565,
-        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
+        "lastModified": 1796401240,
+        "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
+        "rev": "d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c",
         "type": "github"
       },
       "original": {
@@ -453,11 +453,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1796329380,
-        "narHash": "sha256-1EucZyuO+EhI1OxoDvDJxL9dv7p+XvJdpcUV91kf5D8=",
+        "lastModified": 1796435670,
+        "narHash": "sha256-5hc1F+llQbhSkCBDISTms2A5BzVN4YKS8OuU+hMZO4o=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "6a857f7c6d24407ac519eb96cbce9e198db4894b",
+        "rev": "235a545a346c2d0f9da4cd1f719eabbb08e9efb1",
         "type": "github"
       },
       "original": {
@@ -658,11 +658,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796256626,
-        "narHash": "sha256-/L4uvDrichl8boKZs0QaqdlSAeOezITK6Mhj8bAicAE=",
+        "lastModified": 1796353221,
+        "narHash": "sha256-tKpgnniZzHs0eu/1P+dvZ2admRcLS/nXtul1D0QUlgg=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "65e6dc6424233dc80372f78d01e284978058c139",
+        "rev": "1928353e39033deab9c4e158c48ece41258878ce",
         "type": "github"
       },
       "original": {
