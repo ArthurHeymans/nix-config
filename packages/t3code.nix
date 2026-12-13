@@ -7,15 +7,26 @@ let
   sourceVersion =
     (builtins.fromJSON (builtins.readFile (inputs.t3code-src + "/apps/server/package.json"))).version;
   t3codeVersion = "${sourceVersion}-everythingarthur.${builtins.substring 0 8 inputs.t3code-src.rev}";
+  # The pinned pnpm resolves this catalog override differently from the
+  # version that wrote the lockfile. Use the exact locked specifier in both phases.
+  syncUndici = ''
+    substituteInPlace apps/server/package.json --replace-fail '"undici": "catalog:"' '"undici": "8.12.4"'
+  '';
   t3codeUnwrapped = pkgs.t3code.unwrapped.overrideAttrs (
     finalAttrs: previousAttrs: {
       version = t3codeVersion;
       src = inputs.t3code-src;
 
-      postPatch = (previousAttrs.postPatch or "") + ''
-        # Embed the public production Connect settings in the CLI and desktop builds.
-        cp .env.example .env
-      '';
+      # Upstream now uses the numeric loopback address without nixpkgs' patch.
+      postPatch =
+        (lib.replaceStrings [ "--replace-fail 'const host" ] [ "--replace-warn 'const host" ]
+          previousAttrs.postPatch
+        )
+        + syncUndici
+        + ''
+          # Embed the public production Connect settings in the CLI and desktop builds.
+          cp .env.example .env
+        '';
 
       pnpmDeps = pkgs.fetchPnpmDeps {
         inherit (finalAttrs)
@@ -26,7 +37,8 @@ let
           ;
         pnpm = pkgs.pnpm_12;
         fetcherVersion = 5;
-        hash = "sha256-k2/mj7fwcp3QIdH0VqrI9ubwwGma7+xPjVaTL51aGXo=";
+        postPatch = syncUndici;
+        hash = "sha256-BOXiyB77KQ1Yp7/v5T50ptvXt66pxukpJD49RAS7X/k=";
       };
     }
   );
