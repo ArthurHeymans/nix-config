@@ -16,7 +16,7 @@ from pathlib import Path
 STATE = Path('/var/lib/t3-router')
 CONFIG = STATE / 'config.json'
 PRIVATE = Path('/etc/t3-router')
-WORKERS = ('coding', 'gmktec-k11', 't480-arthur', 'm900', 'mj11')
+WORKERS = ('coding', 'gmktec-k11', 't480-arthur', 'm900', 'mj11', 'x220-nixos')
 NEON_UPSTREAM = 'gemini-4-neon-xhigh'
 NEON_ALIAS = 'ag-gemini-4-neon'
 # Antigravity returned a bare 429 for Pi's generated preamble/docs. Keep the
