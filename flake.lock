@@ -156,15 +156,15 @@
       "flake": false,
       "locked": {
         "lastModified": 1797109096,
-        "narHash": "sha256-ghVXazgKZaxpvC9jHIl7XaKeJ+YgpoB74r22Zumb30U=",
-        "ref": "wayland-31",
-        "rev": "fa67b70dcc68471587b3d3b2e7e1baf0458e4bbc",
-        "revCount": 182883,
+        "narHash": "sha256-jvB9TAjGwokRF7ZFGCrJyuEYQbvKuS/rX/URavgaB2g=",
+        "ref": "wayland-32",
+        "rev": "634a780b39ef80c866a49ef74967952e85dd8620",
+        "revCount": 184287,
         "type": "git",
         "url": "https://codeberg.org/ezemtsov/emacs"
       },
       "original": {
-        "ref": "wayland-31",
+        "ref": "wayland-32",
         "type": "git",
         "url": "https://codeberg.org/ezemtsov/emacs"
       }
