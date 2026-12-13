@@ -76,6 +76,8 @@ let
         librsvg
         skia
         libepoxy
+        libgbm
+        libdrm
         wayland
         wayland-protocols
         libxkbcommon
