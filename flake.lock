@@ -406,11 +406,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797038586,
-        "narHash": "sha256-BAeblF1vhRSieACIPO/f7nRQf3Sg+SjUnzUfTohkbkg=",
+        "lastModified": 1797138132,
+        "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "0b24159c6be524bdfa9f757e679c3d3f35cae85e",
+        "rev": "e07373d2912055ee814b53067971ab098ac153d6",
         "type": "github"
       },
       "original": {
@@ -453,11 +453,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797070823,
-        "narHash": "sha256-/B+y7dI1eHfbuZ7MEiYqpQCgeBhGR4QiaCD9+ceXsrM=",
+        "lastModified": 1797151152,
+        "narHash": "sha256-UImoV5FV4aukterQMq4jKYE2kC90qw8UqGq39qScArc=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "58a16a31ac76f5b75393c8351f836236ea570650",
+        "rev": "74eb504725e496cc94f6b8d9092ec09bda4a009e",
         "type": "github"
       },
       "original": {
@@ -610,11 +610,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796822214,
-        "narHash": "sha256-P/1sVhMEyys7eTZ+khFsstyPmbzbNcUKAS4NaDOiECY=",
+        "lastModified": 1797173552,
+        "narHash": "sha256-CSFrOos4BtBUJBZ5Wy2TD+bWsgXYJV5U3PGSWvb5Vb4=",
         "owner": "ArthurHeymans",
         "repo": "rflasher",
-        "rev": "9cd5e17cace9ff7215828399a3e0eb9ab2fb65d4",
+        "rev": "043f761d1a653dda796cd00ee17029fe69f87843",
         "type": "github"
       },
       "original": {
@@ -658,11 +658,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797093872,
-        "narHash": "sha256-qGbmxE1eJOYSeCiJwKjpc6Szh4Fn/G4E13Gd55hGqew=",
+        "lastModified": 1797176844,
+        "narHash": "sha256-1UCh4V8vr2l/OrYeVgwVdDHORYG0XsY0PHi1rqJRqpg=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "4e81a34ecf6f8bb19dd28a404b2682af0ae7f6f3",
+        "rev": "620b6d10bec8609fc1978eeab96076a56cbf8221",
         "type": "github"
       },
       "original": {
@@ -828,11 +828,11 @@
     "t3code-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797176922,
-        "narHash": "sha256-OSn9QToXwBIdLcKJaUf4dUx6ijz2zXsext4Ab6uBMic=",
+        "lastModified": 1797177142,
+        "narHash": "sha256-HtlA/4lWr2tMrCnSKspj0MvYI7xCnRD5wL4dBOPw2W4=",
         "owner": "ArthurHeymans",
         "repo": "t3code",
-        "rev": "bbf1f8f1f22e7d49397e193a3babf80b8cc23e24",
+        "rev": "323cc2d720871afb05b1d500c6500d2555574dbd",
         "type": "github"
       },
       "original": {
