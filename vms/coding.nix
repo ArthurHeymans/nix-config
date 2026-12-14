@@ -151,7 +151,7 @@
       environment.systemPackages = tools ++ [
         pi
         claudeCode
-        pkgs.antigravity-cli
+        llmAgents.antigravity-cli
         t3code
         router.packages.proxy
       ];

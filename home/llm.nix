@@ -6,6 +6,7 @@
 }:
 let
   system = pkgs.stdenv.hostPlatform.system;
+  antigravityCli = inputs.llm-agents.packages.${system}.antigravity-cli;
   piNode = inputs.llm-agents.packages.${system}.pi.override { useBun = false; };
   t3code = import ../packages/t3code.nix { inherit pkgs inputs lib; };
   playwriter = pkgs.callPackage ../packages/playwriter.nix { };
@@ -33,7 +34,7 @@ let
 in
 {
   home.packages = with pkgs; [
-    antigravity-cli
+    antigravityCli
     entire
     piNode
     playwriter

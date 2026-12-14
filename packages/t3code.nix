@@ -4,6 +4,7 @@
   lib,
 }:
 let
+  antigravityCli = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli;
   sourceVersion =
     (builtins.fromJSON (builtins.readFile (inputs.t3code-src + "/apps/server/package.json"))).version;
   t3codeVersion = "${sourceVersion}-everythingarthur.${builtins.substring 0 8 inputs.t3code-src.rev}";
@@ -88,7 +89,7 @@ if pkgs.stdenv.hostPlatform.isLinux then
       for program in t3 t3code-desktop; do
         rm "$out/bin/$program"
         makeWrapper "${t3code}/bin/$program" "$out/bin/$program" \
-          --prefix PATH : ${lib.escapeShellArg (lib.makeBinPath [ pkgs.antigravity-cli ])} \
+          --prefix PATH : ${lib.escapeShellArg (lib.makeBinPath [ antigravityCli ])} \
           --prefix LD_LIBRARY_PATH : ${lib.escapeShellArg browserLibraryPath}
       done
     '';
