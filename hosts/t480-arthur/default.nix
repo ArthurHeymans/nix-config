@@ -21,6 +21,10 @@
   # Enable the Bluetooth radio when thinkpad_acpi loads.
   boot.kernelParams = [ "thinkpad_acpi.bluetooth=enable" ];
 
+  # throttled (enabled by nixos-hardware) reads the AC state from UPower over
+  # D-Bus and exits when the service is missing.
+  services.upower.enable = true;
+
   # lanzaboote replaces systemd
   boot.loader.custom.bootloader = "none";
 
