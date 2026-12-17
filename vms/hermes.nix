@@ -213,6 +213,7 @@
 
         imports = [
           ../users/arthur/nixos.nix
+          (import ./hermes-t3.nix { inherit hermesAgent; })
         ];
 
         microvm = {

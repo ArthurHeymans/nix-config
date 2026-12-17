@@ -136,6 +136,13 @@
         uid = 1000;
         isNormalUser = true;
         extraGroups = [ "wheel" ];
+        # Hermes's key may only mint a short T3 pairing code to renew its MCP
+        # sign-in. keyFiles keeps it out of the qsh fleet's key list.
+        openssh.authorizedKeys.keyFiles = [
+          (pkgs.writeText "hermes-t3-pairing.pub" ''
+            command="${lib.getExe' t3code "t3"} auth pairing create --ttl 2m --label hermes-mcp-login --json",restrict,from="100.64.0.0/10,fd7a:115c:a1e0::/48" ${lib.trim (builtins.readFile ../secrets/hermes-ssh-key.pub)}
+          '')
+        ];
       };
       security.sudo.wheelNeedsPassword = false;
       services.openssh = {

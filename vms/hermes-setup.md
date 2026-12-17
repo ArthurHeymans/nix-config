@@ -81,6 +81,20 @@ same Nous account. Pair notifications under **Settings → Notifications →
 Instances**. At home the app reaches Caddy over IPv6
 (see [Caddy setup](caddy-setup.md#router-and-dns)).
 
+## T3 Code fleet
+
+Hermes uses the T3 Code MCP server on `coding`
+(`https://coding.tail19d694.ts.net:13443/mcp`), which reaches the other machines
+through its linked environments, with full access. [`hermes-t3.nix`](hermes-t3.nix)
+adds the server, a `t3-fleet` skill, and the daily `t3-mcp-maintain` job. T3 MCP
+sign-ins expire after 30 days and cannot be refreshed, so the job signs in again ten
+days before expiry. It gets a two-minute pairing code from `coding`, where Hermes's
+SSH key can run only that command, and approves the sign-in itself. It also makes one
+call through each reachable link, because links expire after 30 days without use.
+
+To cut access, revoke the `Hermes Agent` client under **Settings → Sharing & access**
+on `coding`, and remove the key entry from [`coding.nix`](coding.nix).
+
 ## Host-key verification
 
 Provision trusted host keys in Hermes's `/home/arthur/.ssh/known_hosts`
