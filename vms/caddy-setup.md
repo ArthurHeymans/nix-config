@@ -6,11 +6,16 @@ See [`caddy.nix`](caddy.nix) for the guest, routes, certificates and DDNS timer.
 
 Keep the guest's static IP (`192.168.0.11`) outside the router's DHCP pool or
 reserve it for the MAC in `caddy.nix`. Forward TCP 80 and 443 to Caddy; UDP 443
-is optional for HTTP/3. Do not forward the backend ports. Public DNS uses the
-WAN IPv4; there is no published AAAA record.
+is optional for HTTP/3. Do not forward the backend ports. A records get the
+WAN IPv4.
 
-From the LAN, the public hostnames need router NAT loopback or split DNS
-pointing them to Caddy. See [Home Assistant setup](home-assistant-setup.md#proxy-and-dashboard)
+The Telenet modem has no IPv4 NAT loopback and no DNS setting, so the DDNS
+timer also publishes AAAA records with Caddy's own SLAAC address (stable, from
+its fixed MAC). LAN clients with IPv6 connect to it directly. The modem's IPv6
+firewall has one rule, `caddy-https`: inbound TCP 443 to that address only.
+Without it, outside IPv6 clients stall before falling back to IPv4. Update the
+rule if Telenet changes the prefix. IPv4-only LAN clients
+still cannot use the public names. See [Home Assistant setup](home-assistant-setup.md#proxy-and-dashboard)
 for proxy trust and the Zigbee2MQTT dashboard.
 
 ## T3 Code from a phone

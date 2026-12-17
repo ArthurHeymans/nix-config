@@ -164,6 +164,7 @@
         defaults.email = "arthur@aheymans.xyz";
         certs."home.aheymans.xyz" = {
           extraDomainNames = [
+            "hermes.aheymans.xyz"
             "m900.home.aheymans.xyz"
             "mj11.home.aheymans.xyz"
           ];
@@ -240,6 +241,17 @@
               }
             '';
           };
+          # Hermes's Webapp enforces Nous Portal OAuth itself. A proxy login
+          # wall would break the mobile and desktop apps' native sign-in.
+          "hermes.aheymans.xyz" = {
+            useACMEHost = "home.aheymans.xyz";
+            extraConfig = ''
+              reverse_proxy 192.168.0.8:9120 {
+                flush_interval -1
+                stream_close_delay 5m
+              }
+            '';
+          };
         }
         // lib.genAttrs [ "m900.home.aheymans.xyz" "mj11.home.aheymans.xyz" ] (domain: {
           useACMEHost = "home.aheymans.xyz";
@@ -257,12 +269,14 @@
       };
 
       systemd.services.gandi-ddns = {
-        description = "Update home and T3 Code DNS records with the current public IPv4";
+        description = "Update public DNS records with the current IPv4 and IPv6 addresses";
         wants = [ "network-online.target" ];
         after = [ "network-online.target" ];
         environment = {
           GANDI_DDNS_DOMAIN = "aheymans.xyz";
-          GANDI_DDNS_NAMES = "home m900.home mj11.home";
+          GANDI_DDNS_NAMES = "home hermes m900.home mj11.home";
+          # LAN clients reach Caddy's own IPv6 directly; the router has no IPv4 hairpin.
+          GANDI_DDNS_AAAA_NAMES = "home hermes m900.home mj11.home";
           GANDI_DDNS_TTL = "300";
         };
         serviceConfig = {

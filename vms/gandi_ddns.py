@@ -1,8 +1,13 @@
-"""Keep configured Gandi LiveDNS A records aligned with this network's public IPv4."""
+"""Keep configured Gandi LiveDNS records aligned with this network's public addresses.
+
+A records get the WAN IPv4. AAAA records get this host's own global IPv6 address, which
+LAN clients reach directly, without the router's NAT.
+"""
 
 import ipaddress
 import json
 import os
+import socket
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -20,8 +25,19 @@ def public_ipv4():
     raise RuntimeError("Could not determine a public IPv4 address")
 
 
-def update_record(address, token, domain, name, ttl):
-    url = f"https://api.gandi.net/v5/livedns/domains/{domain}/records/{name}/A"
+def local_ipv6():
+    """The global IPv6 source address this host uses; connecting a UDP socket sends nothing."""
+    try:
+        with socket.socket(socket.AF_INET6, socket.SOCK_DGRAM) as sock:
+            sock.connect(("2001:4860:4860::8888", 53))
+            address = ipaddress.IPv6Address(sock.getsockname()[0])
+    except (OSError, ValueError):
+        return None
+    return str(address) if address.is_global else None
+
+
+def update_record(address, token, domain, name, ttl, rrtype="A"):
+    url = f"https://api.gandi.net/v5/livedns/domains/{domain}/records/{name}/{rrtype}"
 
     def request(method, data=None):
         req = urllib.request.Request(
@@ -59,6 +75,17 @@ def main():
     for name in names:
         changed = update_record(address, token, domain, name, ttl)
         print(f"{name}.{domain}: {address} ({'updated' if changed else 'unchanged'})")
+
+    aaaa_names = os.environ.get("GANDI_DDNS_AAAA_NAMES", "").split()
+    if not aaaa_names:
+        return
+    address6 = local_ipv6()
+    if address6 is None:
+        print("No global IPv6 address; AAAA records left unchanged")
+        return
+    for name in aaaa_names:
+        changed = update_record(address6, token, domain, name, ttl, "AAAA")
+        print(f"{name}.{domain}: {address6} ({'updated' if changed else 'unchanged'})")
 
 
 if __name__ == "__main__":

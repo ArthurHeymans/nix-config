@@ -35,6 +35,52 @@ ssh arthur@192.168.0.8 \
 Complete the interactive login as the tailnet administrator. Enable MagicDNS
 so the host names listed in Hermes's diagnostic skill resolve.
 
+## Hermes Mobile
+
+The Hermes Mobile app (Android: `ai.nousresearch.hermes.mobile`) talks to the
+gateway's Webapp listener. The Caddy guest publishes it at
+`https://hermes.aheymans.xyz`; the VM firewall admits port 9120 only from
+Caddy (`192.168.0.11`). Configure the listener on the VM:
+
+```sh
+hermes config set webapp.enabled true
+hermes config set webapp.host 192.168.0.8
+hermes config set webapp.port 9120
+hermes config set dashboard.trusted_proxies '["192.168.0.11"]'
+```
+
+A public URL engages the Webapp sign-in gate, which fails closed. Use Nous
+Portal OAuth: it admits only the Nous account that registered the Webapp, so
+that account effectively holds a root shell on this VM. Enable MFA on it.
+
+```sh
+hermes auth add nous
+hermes webapp register --public-url https://hermes.aheymans.xyz
+sudo systemctl restart hermes-gateway
+hermes webapp --status
+curl -s https://hermes.aheymans.xyz/api/status | jq '.auth_required, .auth_providers'
+```
+
+Do not put a proxy login in front of the route; it breaks the apps' native
+sign-in. Sign-ins are logged to `~/.hermes/logs/dashboard-auth.log`. Revoke
+the registration at <https://portal.nousresearch.com/local-dashboards> and
+run `hermes webapp --sign-out` to cut access.
+
+The Nix wrapper disables lazy installs, so install the push-notification
+connector explicitly. It lands in `~/.hermes/plugins` and survives redeploys:
+
+```sh
+hermes plugins install hermes-mobile-app-connector
+hermes plugins enable hermes-mobile-app-connector
+sudo systemctl restart hermes-gateway
+```
+
+In the app, choose **Connect to a Self-Hosted Server**, enter
+`https://hermes.aheymans.xyz` under **Direct** (no port), and sign in with the
+same Nous account. Pair notifications under **Settings → Notifications →
+Instances**. At home the app reaches Caddy over IPv6
+(see [Caddy setup](caddy-setup.md#router-and-dns)).
+
 ## Host-key verification
 
 Provision trusted host keys in Hermes's `/home/arthur/.ssh/known_hosts`
