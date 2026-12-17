@@ -4,11 +4,12 @@ See [`coding.nix`](coding.nix) for the VM and service settings.
 
 ## First use
 
-In the guest, run `sudo tailscale up` and approve the login URL. For T3 browser
-access over MagicDNS, create a one-time pairing link with
-`t3 auth pairing create --ttl 10m --base-url http://coding:13773`.
-Use `http://192.168.0.9:13773` as the base URL for LAN access. Neither needs
-Tailscale Serve. Treat pairing links as passwords.
+In the guest, run `sudo tailscale up` and approve the login URL. Within ten
+seconds `t3code-tailscale-serve` publishes T3 with Tailscale Serve at
+`https://coding.tail19d694.ts.net:13443`; ports 443 and 8443 belong to the
+fleet router. Create a one-time pairing link with
+`t3 auth pairing create --ttl 10m --base-url https://coding.tail19d694.ts.net:13443`.
+Treat pairing links as passwords.
 
 For T3 Connect, run `t3 connect link --headless` in the guest, approve in a
 browser, then `sudo systemctl restart t3code`. Check with `t3 connect status`.

@@ -8,8 +8,9 @@ is not an installation target.
 - Pi: `pi`; authenticate with `/login` on this host.
 - T3 Code: lingering `arthur` user service on `0.0.0.0:13773`, with TCP 13773
   open in the firewall, matching the other hosts. Open
-  `http://m900.local:13773` on the LAN or `http://<tailscale-ip>:13773` after
-  enrolling the host in Tailscale. For phone access, use Caddy at
+  `http://m900.local:13773` on the LAN. After enrolling the host in Tailscale,
+  `t3code-tailscale-serve` publishes it at `https://m900.tail19d694.ts.net`,
+  which MCP OAuth clients need. For phone access, use Caddy at
   `https://m900.home.aheymans.xyz` with a fresh pairing link; see
   [Caddy setup](../../vms/caddy-setup.md#t3-code-from-a-phone).
 - Service: `systemctl --user status t3code` and

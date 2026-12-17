@@ -45,8 +45,14 @@
         ../users/arthur/nixos.nix
         ../modules/qsh.nix
         ../modules/tailscale.nix
+        ../modules/t3code-https.nix
       ];
       services.qshFleet.enable = true;
+      # Tailscale Serve's 443 and 8443 belong to the fleet router.
+      my.t3code.tailscaleServe = {
+        enable = true;
+        port = 13443;
+      };
       users.groups.t3-router = { };
       users.users.t3-router = {
         isSystemUser = true;
