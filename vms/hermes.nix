@@ -432,9 +432,7 @@
             EOF
               chmod 600 /home/arthur/.hermes/config.yaml
             fi
-            if [ ! -e /home/arthur/.hermes/scripts/github-ci-watch.sh ]; then
-              ln -s ${githubCiWatch}/bin/github-ci-watch /home/arthur/.hermes/scripts/github-ci-watch.sh
-            fi
+            ln -sfn ${githubCiWatch}/bin/github-ci-watch /home/arthur/.hermes/scripts/github-ci-watch.sh
           '';
         };
 
