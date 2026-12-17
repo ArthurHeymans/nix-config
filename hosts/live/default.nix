@@ -13,6 +13,8 @@
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
+  # The live image never joins the tailnet.
+  my.t3code.tailscaleServe.enable = false;
 
   boot.kernelParams = [
     "console=ttyS0,115200"

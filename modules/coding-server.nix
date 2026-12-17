@@ -17,8 +17,9 @@
   services.openssh.settings.KbdInteractiveAuthentication = false;
   security.sudo.wheelNeedsPassword = false;
   users.users.${username}.initialPassword = lib.mkForce null;
-  # Match the other hosts: direct HTTP on LAN and Tailscale, without Serve.
+  # Match the other hosts: direct HTTP on LAN, HTTPS through Tailscale Serve.
   networking.firewall.allowedTCPPorts = [ 13773 ];
+  my.t3code.tailscaleServe.enable = true;
 
   # T3 Code's managed Antigravity runtime uses the standard Linux loader.
   programs.nix-ld.enable = true;

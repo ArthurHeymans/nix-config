@@ -14,6 +14,7 @@
     ./hermes-diagnostics.nix
     ./locale.nix
     ./oom.nix
+    ./t3code-https.nix
     ./tailscale.nix
     ./users.nix
     ./zswap.nix

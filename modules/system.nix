@@ -29,6 +29,9 @@
   ];
 
   config = {
+    # Desktops run the T3 Code user service from home/llm.nix.
+    my.t3code.tailscaleServe.enable = lib.mkDefault true;
+
     # Avoid binding CH341A SPI adapters to the kernel SPI driver; userspace
     # flashrom/libusb access should claim the device instead.
     boot.blacklistedKernelModules = [ "spi_ch341" ];
