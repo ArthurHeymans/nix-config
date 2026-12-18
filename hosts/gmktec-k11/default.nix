@@ -54,6 +54,20 @@ in
     };
   };
 
+  # Without allowDiscards, dm-crypt drops TRIM, so btrfs async discard and
+  # fstrim never reach the NVMe; the drive then treats every block ever
+  # written as live and write latency collapses under build churn.
+  # bypassWorkqueues skips the kcryptd queues, which only add latency on NVMe.
+  boot.initrd.luks.devices."luks-18ccb6e0-1d50-4657-8f24-905bfeef5d98" = {
+    allowDiscards = true;
+    bypassWorkqueues = true;
+  };
+  # Merged into the generated "subvol=@" options.
+  fileSystems."/".options = [
+    "noatime"
+    "compress=zstd:1"
+  ];
+
   environment.systemPackages = [
     pkgs.sbctl
   ];
