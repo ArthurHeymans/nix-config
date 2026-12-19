@@ -39,7 +39,7 @@ let
         pnpm = pkgs.pnpm_12;
         fetcherVersion = 5;
         postPatch = syncUndici;
-        hash = "sha256-BOXiyB77KQ1Yp7/v5T50ptvXt66pxukpJD49RAS7X/k=";
+        hash = "sha256-/OnlJ15FHNm53qjSpTW5l8007olKp5cAuJ18dk6VAzI=";
       };
     }
   );

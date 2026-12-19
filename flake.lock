@@ -828,11 +828,11 @@
     "t3code-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797177142,
-        "narHash": "sha256-HtlA/4lWr2tMrCnSKspj0MvYI7xCnRD5wL4dBOPw2W4=",
+        "lastModified": 1797685060,
+        "narHash": "sha256-gqL7B5aKSKbCy6lrM4gVbAwz4hDLaMQH53BVkhsrShs=",
         "owner": "ArthurHeymans",
         "repo": "t3code",
-        "rev": "323cc2d720871afb05b1d500c6500d2555574dbd",
+        "rev": "7fcbc009d1ebd365efc73c590de90dc1021523f1",
         "type": "github"
       },
       "original": {
