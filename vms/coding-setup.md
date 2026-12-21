@@ -103,6 +103,21 @@ ssh coding "sudo jq -er --arg worker '$worker' '.[\$worker]' /etc/t3-router/work
   ssh "$worker" 'python3 ~/t3-router-worker.py https://coding.tail19d694.ts.net --migrate-t3-favorites && rm ~/t3-router-worker.py'
 ```
 
+### Custom model catalog
+
+The hub reads its model catalog from `/var/lib/t3-router/model-catalog.json`.
+`t3-router-catalog.service` (run hourly by `t3-router-catalog.timer` and as
+`ExecStartPre` of `t3-router`) refreshes it from the upstream
+`router-for-me/models` catalog and appends entries from
+[`scripts/t3-router-catalog-extra.json`](../scripts/t3-router-catalog-extra.json)
+that upstream does not list yet. Remove an entry from that file once upstream
+includes it. On an existing guest, switch an old catalog source over once:
+
+```sh
+sudo python3 t3-router-bootstrap.py --sync-model-catalog
+sudo systemctl restart t3-router
+```
+
 ## Live deployment handoff
 
 The live router was deployed using unit symlinks under

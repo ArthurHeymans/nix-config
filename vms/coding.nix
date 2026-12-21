@@ -53,8 +53,10 @@
         group = "t3-router";
       };
       systemd.services.t3-router = router.services.t3-router;
+      systemd.services.t3-router-catalog = router.services.t3-router-catalog;
       systemd.services.t3-router-ingress = router.services.t3-router-ingress;
       systemd.services.t3-router-usage = router.services.t3-router-usage;
+      systemd.timers.t3-router-catalog = router.timers.t3-router-catalog;
 
       microvm = {
         hypervisor = "qemu";

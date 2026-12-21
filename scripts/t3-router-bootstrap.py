@@ -98,11 +98,40 @@ def sync_antigravity_aliases():
     print(f'Antigravity: {NEON_ALIAS} only; {len(blocked)} other models excluded.')
 
 
+def sync_model_catalog():
+    catalog = str(STATE / 'model-catalog.json')
+    try:
+        stat = CONFIG.stat()
+        source = CONFIG.read_text()
+        config = json.loads(source)
+        models = config.setdefault('models', {})
+        if not isinstance(models, dict):
+            raise RuntimeError('Invalid models section in router config.')
+        if models.get('catalog') == catalog:
+            print(f'Model catalog source already set: {catalog}')
+            return
+        backup = PRIVATE / 'config.json.before-model-catalog'
+        if not backup.exists():
+            put(backup, source)
+        models['catalog'] = catalog
+        put(CONFIG, json.dumps(config, indent=2) + '\n', (stat.st_uid, stat.st_gid),
+            expected_mtime_ns=stat.st_mtime_ns)
+    except (OSError, KeyError, TypeError, ValueError, RuntimeError) as error:
+        sys.exit(f'Unable to set the model catalog source ({type(error).__name__}).')
+    print(f'Model catalog source set to {catalog}; restart t3-router to apply.')
+
+
 def main():
-    if os.geteuid() != 0 or sys.argv[1:] not in ([], ['--anthropic-key-stdin'], ['--sync-antigravity-aliases']):
-        sys.exit('Run as root, optionally with --anthropic-key-stdin or --sync-antigravity-aliases.')
+    if os.geteuid() != 0 or sys.argv[1:] not in (
+        [], ['--anthropic-key-stdin'], ['--sync-antigravity-aliases'], ['--sync-model-catalog'],
+    ):
+        sys.exit('Run as root, optionally with --anthropic-key-stdin, '
+                 '--sync-antigravity-aliases, or --sync-model-catalog.')
     if sys.argv[1:] == ['--sync-antigravity-aliases']:
         sync_antigravity_aliases()
+        return
+    if sys.argv[1:] == ['--sync-model-catalog']:
+        sync_model_catalog()
         return
     key = sys.stdin.read().strip() if sys.argv[1:] else None
     if key is not None and not re.fullmatch(r'sk-ant-api[A-Za-z0-9_-]+', key):
@@ -140,6 +169,7 @@ def main():
             input=management_key + '\n', text=True,
         ).strip()
         config = {
+            'models': {'catalog': str(STATE / 'model-catalog.json')},
             'server': {'host': '127.0.0.1', 'port': 8317, 'discovery': {'enabled': False}},
             'management': {'allow-remote': False, 'secret-key': hashed,
                            'disable-control-panel': True},

@@ -107,6 +107,30 @@ def antigravity_model(model_id):
     }
 
 
+def claude_model(model_id):
+    # Pi's bundled catalog lags some new subscription models. Use the same
+    # metadata as the previous model; a local Pi catalog entry takes priority.
+    if model_id != 'claude-opus-5-6':
+        return None
+    return {
+        'id': model_id, 'name': 'Claude Opus 5.6',
+        'contextWindow': 1_000_000, 'maxTokens': 128_000, 'input': ['text', 'image'],
+        'reasoning': True,
+        'cost': {'input': 4, 'output': 20, 'cacheRead': 0.2, 'cacheWrite': 5},
+        'thinkingLevelMap': {
+            'off': None, 'minimal': None, 'low': 'low', 'medium': 'medium',
+            'high': 'high', 'xhigh': 'xhigh', 'max': 'max',
+        },
+        'inputLimits': {
+            'maxRequestBytes': 33_554_432,
+            'images': {
+                'maxPerRequest': 600,
+                'resize': {'maxWidth': 2000, 'maxHeight': 2000, 'maxBytes': 4_718_592, 'jpegQuality': 80},
+            },
+        },
+    }
+
+
 def proxy_models(base, advertised, catalog, providers):
     models = {}
 
@@ -127,7 +151,9 @@ def proxy_models(base, advertised, catalog, providers):
         models[model_id].update({field: model[field] for field in MODEL_FIELDS if field in model})
 
     for owner, model_id in advertised:
-        if owner == 'meta' and (fallback := muse_model(model_id)) is not None:
+        if owner == 'anthropic' and (fallback := claude_model(model_id)) is not None:
+            add('anthropic', fallback)
+        elif owner == 'meta' and (fallback := muse_model(model_id)) is not None:
             add('meta', fallback)
         elif owner == 'antigravity' and (fallback := antigravity_model(model_id)) is not None:
             add('antigravity', fallback)

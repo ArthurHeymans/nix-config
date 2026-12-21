@@ -52,6 +52,13 @@ let
       }
     }
   '';
+  catalogSync = pkgs.writeShellApplication {
+    name = "t3-router-catalog";
+    runtimeInputs = [ pkgs.python3 ];
+    text = ''
+      exec python3 ${../scripts/t3-router-catalog.py} ${../scripts/t3-router-catalog-extra.json} /var/lib/t3-router/model-catalog.json
+    '';
+  };
   sandbox = {
     NoNewPrivileges = true;
     PrivateTmp = true;
@@ -63,7 +70,13 @@ let
   };
 in
 {
-  packages = { inherit proxy keeper; };
+  packages = {
+    inherit
+      proxy
+      keeper
+      catalogSync
+      ;
+  };
   services = {
     t3-router = {
       description = "T3 Code subscription and API router";
@@ -79,9 +92,25 @@ in
         StateDirectory = "t3-router";
         StateDirectoryMode = "0700";
         WorkingDirectory = "/var/lib/t3-router";
+        ExecStartPre = "${catalogSync}/bin/t3-router-catalog";
         ExecStart = "${proxy}/bin/cli-proxy-api -config /var/lib/t3-router/config.json";
       };
       unitConfig.ConditionPathExists = "/var/lib/t3-router/config.json";
+    };
+    t3-router-catalog = {
+      description = "Refresh the T3 Code router model catalog";
+      after = [ "network-online.target" ];
+      wants = [ "network-online.target" ];
+      environment = {
+        SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+      };
+      serviceConfig = sandbox // {
+        Type = "oneshot";
+        User = "t3-router";
+        StateDirectory = "t3-router";
+        StateDirectoryMode = "0700";
+        ExecStart = "${catalogSync}/bin/t3-router-catalog";
+      };
     };
     t3-router-ingress = {
       description = "Expose only inference routes from the private T3 Code router";
@@ -113,6 +142,16 @@ in
         ExecStart = "${keeper}/bin/cpa-usage-keeper";
       };
       unitConfig.ConditionPathExists = "/etc/t3-router/usage.env";
+    };
+  };
+  timers = {
+    t3-router-catalog = {
+      description = "Refresh the T3 Code router model catalog hourly";
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnCalendar = "hourly";
+        Persistent = true;
+      };
     };
   };
 }
