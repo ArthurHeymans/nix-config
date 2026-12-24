@@ -15,6 +15,23 @@
     grubEfiInstallAsRemovable = false;
   };
 
+  # Pass TRIM through LUKS and skip kcryptd workqueues on SSD; merge
+  # noatime and fast zstd compression into the generated root subvol options.
+  boot.initrd.luks.devices = {
+    "luks0" = {
+      allowDiscards = true;
+      bypassWorkqueues = true;
+    };
+    "luks1" = {
+      allowDiscards = true;
+      bypassWorkqueues = true;
+    };
+  };
+  fileSystems."/".options = [
+    "noatime"
+    "compress=zstd:1"
+  ];
+
   system.stateVersion = "24.05";
   home-manager.users.${username}.home.stateVersion = "24.11";
 }

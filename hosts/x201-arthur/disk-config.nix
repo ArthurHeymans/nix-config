@@ -31,6 +31,7 @@
                 #passwordFile = "/tmp/secret.key"; # Interactive
                 settings = {
                   allowDiscards = true;
+                  bypassWorkqueues = true;
                   #keyFile = "/tmp/secret.key";
                 };
                 content = {
