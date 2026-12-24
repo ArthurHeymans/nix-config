@@ -21,7 +21,14 @@
     psmisc
     statix
     wavemon
-    wifi-qr
+    # The v0.5 tag moved by one README-only commit. Remove after nixpkgs#603196 lands in unstable.
+    (wifi-qr.overrideAttrs (old: {
+      src =
+        if (old.src.hash or null) == "sha256-lwQWAPoS+NWCXrG40yjNsp90TiGFp9fJiszV2iaykRQ=" then
+          old.src.override { hash = "sha256-CdWTcijTJ8J/mnbExx2+YZFAeqfefiIpavYsNQRUUFQ="; }
+        else
+          old.src;
+    }))
     zellij
   ];
 
