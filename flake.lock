@@ -67,11 +67,11 @@
     "doom-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1797719697,
-        "narHash": "sha256-/9jtwImKZFMtqj/lJrJEt7GO/dSwujD75uwCnXcffuo=",
+        "lastModified": 1798131244,
+        "narHash": "sha256-ya8XHcc+Dz5IE/qDAHuR0Xc+aApotieAtdII8lbMrcA=",
         "owner": "ArthurHeymans",
         "repo": ".doom.d",
-        "rev": "981651bdcab9fa0c1556cb40d1d6b7e4291bfc4c",
+        "rev": "6d57c7a998cffc2df287694aabd8221bdfa824e3",
         "type": "github"
       },
       "original": {
@@ -155,11 +155,11 @@
     "emacs-wayland": {
       "flake": false,
       "locked": {
-        "lastModified": 1798042308,
-        "narHash": "sha256-trOWW0X/Lhndgp39rwvRcMy3UuGm0R5kzkB1AFFSr18=",
+        "lastModified": 1798128694,
+        "narHash": "sha256-TxH6VwoYTKhyC2v8NV0VUrViVi0T9Ktoh1QMvlrNcc8=",
         "ref": "wayland-32",
-        "rev": "9e3d08f77ee8f8e143002a8ce63351e383cc0453",
-        "revCount": 184383,
+        "rev": "31ae164f3fd4c1660a183bae4234105fce0f20bf",
+        "revCount": 184384,
         "type": "git",
         "url": "https://codeberg.org/ezemtsov/emacs"
       },
@@ -453,11 +453,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1798086822,
-        "narHash": "sha256-GbVe1L+kBYQgGomXvZ2tgt9i3SZsPpVt1Yzh1A1Vtxk=",
+        "lastModified": 1798158634,
+        "narHash": "sha256-pAVkpxn3ZdKt3KFSZd7MgCzDd4TxB07Z89dndggVj3o=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "28f2804242f1398d03584562510cc6874f93b188",
+        "rev": "e160667e5cdde7c735a8b901c4c90cd13f869b4a",
         "type": "github"
       },
       "original": {
@@ -474,11 +474,11 @@
         "spectrum": "spectrum"
       },
       "locked": {
-        "lastModified": 1797609489,
-        "narHash": "sha256-H2MTAnCg0ecyRrriZ/UvtreedaiS6qh+MiV72o62284=",
+        "lastModified": 1798140963,
+        "narHash": "sha256-GwexaK7LLtI1jiKCI2K31xhmishSUhwZUXqPcvJS9ng=",
         "owner": "microvm-nix",
         "repo": "microvm.nix",
-        "rev": "030f2256cafaefee7b3545829b563a4ac86244dc",
+        "rev": "2439516f8a0021296b2ffc10d5cd67f984263ae8",
         "type": "github"
       },
       "original": {
@@ -658,11 +658,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798014919,
-        "narHash": "sha256-4m/NAlL71jUFV8QtEXgkGdoc/516M5gFCFRbtz29cYs=",
+        "lastModified": 1798141607,
+        "narHash": "sha256-+iYIytyKcriYO5+NlCPa9pNllYLcE+hQg0rSODPBGrI=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "cbb147b0c1ba528cf4cf888be59d4b236ed0c59f",
+        "rev": "d4c16057e15ae2f8bb7111d065bdbb6cd50dfae3",
         "type": "github"
       },
       "original": {
