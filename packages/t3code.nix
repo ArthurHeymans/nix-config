@@ -8,50 +8,20 @@ let
   sourceVersion =
     (builtins.fromJSON (builtins.readFile (inputs.t3code-src + "/apps/server/package.json"))).version;
   t3codeVersion = "${sourceVersion}-everythingarthur.${builtins.substring 0 8 inputs.t3code-src.rev}";
-  # The pinned pnpm resolves this catalog override differently from the
-  # version that wrote the lockfile. Use the exact locked specifier in both phases.
-  syncUndici = ''
-    substituteInPlace apps/server/package.json --replace-fail '"undici": "catalog:"' '"undici": "8.12.4"'
-  '';
-  t3codeUnwrapped = pkgs.t3code.unwrapped.overrideAttrs (
-    finalAttrs: previousAttrs: {
-      version = t3codeVersion;
-      src = inputs.t3code-src;
-
-      # Upstream now uses the numeric loopback address without nixpkgs' patch.
-      postPatch =
-        (lib.replaceStrings [ "--replace-fail 'const host" ] [ "--replace-warn 'const host" ]
-          previousAttrs.postPatch
-        )
-        + syncUndici
-        + ''
-          # Embed the public production Connect settings in the CLI and desktop builds.
-          cp .env.example .env
-        '';
-
-      pnpmDeps = pkgs.fetchPnpmDeps {
-        inherit (finalAttrs)
-          pname
-          version
-          src
-          pnpmWorkspaces
-          ;
-        pnpm = pkgs.pnpm_12;
-        fetcherVersion = 5;
-        postPatch = syncUndici;
-        hash = "sha256-/OnlJ15FHNm53qjSpTW5l8007olKp5cAuJ18dk6VAzI=";
-      };
-    }
-  );
-  t3codeResourceMonitor = pkgs.t3code.resourceMonitor.overrideAttrs {
+  t3codeUnwrapped = pkgs.t3code.unwrapped.overrideAttrs {
     version = t3codeVersion;
-    src = inputs.t3code-src;
-    cargoHash = "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=";
+    # The Rust helpers use the unpacked source directory name.
+    src = inputs.t3code-src // {
+      name = "source";
+    };
+    postPatch = ''
+      # Embed the public production Connect settings in the CLI and desktop builds.
+      cp .env.example .env
+    '';
   };
   t3code = pkgs.t3code.override {
     enableJujutsu = true;
     t3code-unwrapped = t3codeUnwrapped;
-    t3code-resource-monitor = t3codeResourceMonitor;
   };
   # T3 downloads its headless browser at runtime, outside autoPatchelf's reach.
   # Keep its libraries local to T3 and inherited by the browser subprocesses.

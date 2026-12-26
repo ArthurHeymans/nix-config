@@ -142,7 +142,21 @@ in
     ffmpeg # for encoding sound
     uv # for MCP server fetch
     unzip
-    unar
+    # Remove when the Clang 23 fixes in nixpkgs #607236 reach nixos-unstable.
+    (unar.override {
+      gnustep-base = gnustep-base.overrideAttrs (old: {
+        patches = old.patches ++ [
+          (fetchpatch {
+            url = "https://github.com/gnustep/libs-base/commit/bace6f54fd5fb882cb3adc79c87cc82d5c6d9c70.patch";
+            hash = "sha256-+dYOpMulyB2A4O2yILrE0EhrerEmhmN1jY4xwgdxcYo=";
+          })
+          (fetchpatch {
+            url = "https://github.com/gnustep/libs-base/commit/4a61eee44f537e5f83f68d447c29a6e5b6e40fdc.patch";
+            hash = "sha256-f3v4JxHnUnIoyfecXx4B051OKyWXLLpHrUZbP9N4WYI=";
+          })
+        ];
+      });
+    })
     socat
     dtach
     abduco
