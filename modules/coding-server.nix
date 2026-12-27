@@ -24,6 +24,9 @@
   # T3 Code's managed Antigravity runtime uses the standard Linux loader.
   programs.nix-ld.enable = true;
 
+  # Python 3.14.11 fails to build its HTML docs, and no one reads /share/doc here.
+  documentation.doc.enable = false;
+
   environment.systemPackages = with pkgs; [
     ast-grep
     autoconf
