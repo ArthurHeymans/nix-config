@@ -8,7 +8,7 @@ let
   sourceVersion =
     (builtins.fromJSON (builtins.readFile (inputs.t3code-src + "/apps/server/package.json"))).version;
   t3codeVersion = "${sourceVersion}-everythingarthur.${builtins.substring 0 8 inputs.t3code-src.rev}";
-  t3codeUnwrapped = pkgs.t3code.unwrapped.overrideAttrs {
+  t3codeUnwrapped = pkgs.t3code.unwrapped.overrideAttrs (previousAttrs: {
     version = t3codeVersion;
     # The Rust helpers use the unpacked source directory name.
     src = inputs.t3code-src // {
@@ -18,7 +18,11 @@ let
       # Embed the public production Connect settings in the CLI and desktop builds.
       cp .env.example .env
     '';
-  };
+    # The branch's lockfile is newer than the release nixpkgs packages.
+    pnpmDeps = previousAttrs.pnpmDeps.overrideAttrs {
+      outputHash = "sha256-17nEz52MVS4lZkP5sPaOuLJAxJvj8AUhn0M5lm3eUZA=";
+    };
+  });
   t3code = pkgs.t3code.override {
     enableJujutsu = true;
     t3code-unwrapped = t3codeUnwrapped;
