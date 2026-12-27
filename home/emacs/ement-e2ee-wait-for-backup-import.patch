@@ -1,0 +1,26 @@
+--- a/src/e2e_tests.rs
++++ b/src/e2e_tests.rs
+@@ -2038,4 +2038,23 @@ async fn verification_brings_the_cross_signing_and_backup_keys_along() {
++    // The backup is enabled before the historical room key is imported.
++    let session_id = {
++        let server = hs.lock();
++        let sessions = &server.backup.as_ref().unwrap().rooms[&room];
++        assert_eq!(sessions.len(), 1, "expected one historical room key");
++        sessions.keys().next().unwrap().clone()
++    };
++    let room_id = <&RoomId>::try_from(room.as_str()).unwrap();
++    wait_for("DEVICETWO imports the historical room key", async || {
++        ctx_two
++            .olm
++            .store()
++            .get_inbound_group_session(room_id, &session_id)
++            .await
++            .unwrap()
++            .is_some_and(|session| session.has_been_imported())
++    })
++    .await;
++
+     // The backup restored history from before either device ...
+     let messages = format!("/_matrix/client/r0/rooms/{}/messages?dir=b", enc(&room));
+     let (_, body) = two.get(&token_two, &messages).await;
+     assert_decrypted_text(&body["chunk"][0], "from before ement");

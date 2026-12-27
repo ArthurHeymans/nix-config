@@ -9,6 +9,7 @@ let
     pname = "ement-e2ee";
     version = "0.19.1";
     src = inputs.ement-e2ee;
+    patches = [ ./ement-e2ee-wait-for-backup-import.patch ];
 
     cargoLock.lockFile = "${inputs.ement-e2ee}/Cargo.lock";
 
