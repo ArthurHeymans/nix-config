@@ -16,6 +16,11 @@
       # no need to redefine it in your config for now)
       #media-session.enable = true;
       #wireplumber.enable = true;
+
+      # Avoid rtkit's hard 200 ms RLIMIT_RTTIME SIGKILL during CPU/HPET stalls.
+      extraConfig.pipewire."10-no-rt" = {
+        "context.properties"."module.rt" = false;
+      };
     };
   };
 
