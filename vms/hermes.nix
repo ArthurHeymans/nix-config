@@ -59,12 +59,24 @@
         llmPackages = inputs.llm-agents.packages.${system};
         # The llm-agents package installs the plugins to $out/share/hermes/plugins
         # itself and points HERMES_BUNDLED_PLUGINS at them.
-        hermesAgent = llmPackages.hermes-agent;
+        # Work around nixpkgs drift against llm-agents:
+        # - modal 1.6.2 wants setuptools<84 while nixpkgs ships 84.2.1 (modal extra is unused).
+        # - httptools 0.9.0 exceeds unwrapped's <0.9 pin.
+        # - pythonMetadataCheckHook rejects the -unwrapped pname vs pyproject's hermes-agent.
+        hermesAgent = llmPackages.hermes-agent.override {
+          extras = lib.remove "modal" llmPackages.hermes-agent.defaultExtras;
+          hermes-agent-unwrapped = llmPackages.hermes-agent.unwrapped.overridePythonAttrs (old: {
+            pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "httptools" ];
+            dontCheckPythonMetadata = true;
+          });
+        };
         gws = inputs.google-workspace-cli.packages.${system}.gws;
         googleWorkspacePython = pkgs.python3.withPackages (pythonPackages: [
           pythonPackages.google-api-python-client
           pythonPackages.google-auth-httplib2
           pythonPackages.google-auth-oauthlib
+          pythonPackages.pypdf
+          pythonPackages.pyyaml
         ]);
         hermesEnv = "/home/arthur/.hermes/.env";
         diagnosticHosts = lib.concatStringsSep " " (builtins.attrNames hosts);
@@ -280,6 +292,8 @@
           ];
         };
 
+        time.timeZone = "Europe/Brussels";
+
         networking = {
           hostName = "hermes";
           useDHCP = false;
@@ -340,13 +354,16 @@
           pkgs.chromium
           pkgs.dbus
           pkgs.emacs-pgtk
+          pkgs.fd
           pkgs.gh
           pkgs.git
           pkgs.google-cloud-sdk
           pkgs.jq
           pkgs.jujutsu
           pkgs.nix
+          pkgs.poppler-utils
           pkgs.ripgrep
+          pkgs.sqlite
           pkgs.sway
         ];
 
@@ -412,10 +429,16 @@
               wrap_response: true
             approvals:
               mode: manual
+            timezone: Europe/Brussels
             EOF
               chmod 600 /home/arthur/.hermes/config.yaml
             fi
-            ln -sfn ${githubCiWatch}/bin/github-ci-watch /home/arthur/.hermes/scripts/github-ci-watch.sh
+            rm -f /home/arthur/.hermes/scripts/github-ci-watch.sh
+            cat > /home/arthur/.hermes/scripts/github-ci-watch.sh <<'EOF'
+            #!/bin/sh
+            exec ${githubCiWatch}/bin/github-ci-watch "$@"
+            EOF
+            chmod 700 /home/arthur/.hermes/scripts/github-ci-watch.sh
           '';
         };
 
@@ -451,6 +474,7 @@
             pkgs.chromium
             pkgs.coreutils
             pkgs.emacs-pgtk
+            pkgs.fd
             pkgs.findutils
             pkgs.gh
             pkgs.git
@@ -459,7 +483,9 @@
             pkgs.jujutsu
             pkgs.nix
             pkgs.openssh
+            pkgs.poppler-utils
             pkgs.ripgrep
+            pkgs.sqlite
           ];
           after = [
             "network-online.target"
