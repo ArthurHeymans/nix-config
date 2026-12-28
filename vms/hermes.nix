@@ -59,25 +59,7 @@
         llmPackages = inputs.llm-agents.packages.${system};
         # The llm-agents package installs the plugins to $out/share/hermes/plugins
         # itself and points HERMES_BUNDLED_PLUGINS at them.
-        # The llm-agents install stamp omits pythonPath, so Hermes refuses to
-        # admit any plugin with Python dependencies (hermes-mobile-app-connector).
-        hermesAgent =
-          let
-            base = llmPackages.hermes-agent;
-            inherit (base.unwrapped) python;
-          in
-          base.override {
-            hermes-agent-unwrapped = base.unwrapped.overridePythonAttrs (old: {
-              postInstall = old.postInstall + ''
-                stamp=$out/${python.sitePackages}/install-stamp.json
-                ${pkgs.jq}/bin/jq -c \
-                  --arg own "$out/${python.sitePackages}" \
-                  --arg env "${base.pythonEnv}/${python.sitePackages}" \
-                  '. + {pythonPath: [$own, $env]}' "$stamp" > "$stamp.new"
-                mv "$stamp.new" "$stamp"
-              '';
-            });
-          };
+        hermesAgent = llmPackages.hermes-agent;
         gws = inputs.google-workspace-cli.packages.${system}.gws;
         googleWorkspacePython = pkgs.python3.withPackages (pythonPackages: [
           pythonPackages.google-api-python-client
