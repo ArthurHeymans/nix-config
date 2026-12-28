@@ -124,12 +124,7 @@ in
     clang-tools
     emacs-all-the-icons-fonts
     emacs-lsp-booster
-    # mcp-proxy 0.13 requires the MCP 1.x API.
-    (mcp-proxy.override {
-      python3Packages = pkgs.python3Packages // {
-        mcp = pkgs.python3Packages.mcp_1;
-      };
-    })
+    mcp-proxy
     sshfs
     taplo # toml lsp
     vscode-langservers-extracted # json lsp
