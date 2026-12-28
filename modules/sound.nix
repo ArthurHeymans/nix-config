@@ -25,4 +25,10 @@
   };
 
   environment.systemPackages = [ pkgs.pipewire.jack ];
+
+  # Chromium and Electron keep a dead PulseAudio context after pipewire-pulse
+  # restarts until their AudioService utility process exits and respawns.
+  # Leading '-' ignores exit code 1 when no AudioService process is running.
+  systemd.user.services.pipewire-pulse.serviceConfig.ExecStartPost =
+    "-${pkgs.procps}/bin/pkill -f audio\\\\.mojom\\\\.AudioService";
 }
