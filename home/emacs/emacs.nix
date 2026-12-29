@@ -206,6 +206,17 @@ in
         gptel-forge-prs = esuper.gptel-forge-prs.overrideAttrs (attrs: {
           nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ [ pkgs.git ];
         });
+        # Load the byte-compiled archive library so its suffix constants are
+        # bound when the native compiler expands the archive regexp macro.
+        tramp = esuper.tramp.overrideAttrs (attrs: {
+          postInstall =
+            lib.replaceStrings
+              [ "-f batch-native-compile" ]
+              [
+                "-l tramp-archive -f batch-native-compile"
+              ]
+              attrs.postInstall;
+        });
         # tramp-rpc depends on msgpack (version "0" declared in Package-Requires).
         # Ensure msgpack is available from melpaPackages during build.
         tramp-rpc = esuper.tramp-rpc.overrideAttrs (attrs: {
