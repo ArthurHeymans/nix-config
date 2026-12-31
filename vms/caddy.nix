@@ -246,9 +246,15 @@
           "hermes.aheymans.xyz" = {
             useACMEHost = "home.aheymans.xyz";
             extraConfig = ''
-              reverse_proxy 192.168.0.8:9120 {
-                flush_interval -1
-                stream_close_delay 5m
+              @voice_inbox path /voice-inbox /voice-inbox/*
+              handle @voice_inbox {
+                reverse_proxy 192.168.0.8:9121
+              }
+              handle {
+                reverse_proxy 192.168.0.8:9120 {
+                  flush_interval -1
+                  stream_close_delay 5m
+                }
               }
             '';
           };

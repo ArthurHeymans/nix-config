@@ -49,6 +49,7 @@
     "d /srv/hermes/ssh 0700 root root - -"
     "d /srv/hermes/nix-state 0755 root root - -"
     "d /srv/hermes/tmp 1777 root root 7d -"
+    "d /srv/hermes/voice-inbox 0700 987 987 - -"
   ];
 
   microvm.vms.hermes = {
@@ -208,7 +209,17 @@
         imports = [
           ../users/arthur/nixos.nix
           (import ./hermes-t3.nix { inherit hermesAgent; })
+          inputs.hermes-voice.nixosModules.default
         ];
+
+        services.hermes-voice-inbox = {
+          enable = true;
+          bearerTokenFile = "/home/arthur/.hermes/voice-inbox-bearer";
+          openaiApiKeyFile = "/home/arthur/.hermes/voice-inbox-openai-key";
+          hermesWebhookSecretFile = "/home/arthur/.hermes/voice-inbox-webhook-secret";
+          localTranscribeUrl = "http://gmktec-k11.tail19d694.ts.net:8192/v1/audio/transcriptions";
+          localTranscribeModel = "Qwen3-ASR-1.7B-Q8_0";
+        };
 
         microvm = {
           hypervisor = "qemu";
@@ -289,6 +300,12 @@
               source = "/srv/syncthing";
               mountPoint = "/srv/syncthing";
             }
+            {
+              proto = "virtiofs";
+              tag = "hermes-voice-inbox";
+              source = "/srv/hermes/voice-inbox";
+              mountPoint = "/var/lib/hermes-voice-inbox";
+            }
           ];
         };
 
@@ -301,12 +318,14 @@
           firewall = {
             enable = true;
             allowedTCPPorts = [ 22 ];
-            # The gateway Webapp is reachable only through the Caddy guest.
+            # The gateway Webapp (9120) and voice-inbox (9121) are reachable only through Caddy.
             extraCommands = ''
               iptables -A nixos-fw -p tcp -s 192.168.0.11 --dport 9120 -j nixos-fw-accept
+              iptables -A nixos-fw -p tcp -s 192.168.0.11 --dport 9121 -j nixos-fw-accept
             '';
             extraStopCommands = ''
               iptables -D nixos-fw -p tcp -s 192.168.0.11 --dport 9120 -j nixos-fw-accept || true
+              iptables -D nixos-fw -p tcp -s 192.168.0.11 --dport 9121 -j nixos-fw-accept || true
             '';
           };
         };

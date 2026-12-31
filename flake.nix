@@ -61,6 +61,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    hermes-voice = {
+      url = "github:ArthurHeymans/hermes-voice";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     doom-config = {
       url = "github:ArthurHeymans/.doom.d";
       flake = false;

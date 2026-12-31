@@ -15,7 +15,10 @@ in
     ../../modules/openrgb.nix
     ./hardware-configuration.nix
     inputs.lanzaboote.nixosModules.lanzaboote
+    inputs.hermes-voice.nixosModules.localStt
   ];
+
+  services.hermes-local-stt.enable = true;
 
   networking.networkmanager = {
     # Do not let NetworkManager auto-create a competing standalone DHCP

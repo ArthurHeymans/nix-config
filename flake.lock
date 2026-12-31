@@ -399,6 +399,26 @@
         "type": "github"
       }
     },
+    "hermes-voice": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798729880,
+        "narHash": "sha256-dXKHCHeeusMXU9vymUmKuWuD5Jr5fVjGssdM48U7yqY=",
+        "owner": "ArthurHeymans",
+        "repo": "hermes-voice",
+        "rev": "fe76f13d75a92636da6d59a4cbdc8b90d3e43381",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ArthurHeymans",
+        "repo": "hermes-voice",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -635,6 +655,7 @@
           "sysc-greet",
           "gslapper"
         ],
+        "hermes-voice": "hermes-voice",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
         "llm-agents": "llm-agents",
