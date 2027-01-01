@@ -20,7 +20,7 @@ let
     '';
     # The branch's lockfile is newer than the release nixpkgs packages.
     pnpmDeps = previousAttrs.pnpmDeps.overrideAttrs {
-      outputHash = "sha256-HShbJX50l+QiPIE3lNcWmChOKGYbpkqKlPbinbKZHBQ=";
+      outputHash = "sha256-xMmio2j+qKWqxnyAGTvTdMuVZ748IM7MbA9ftwSgJY8=";
     };
   });
   t3code = pkgs.t3code.override {
